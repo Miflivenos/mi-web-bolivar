@@ -1,0 +1,196 @@
+/* REPARACIÓN DEL CSS: MANTENIENDO TU DISEÑO ORIGINAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Roboto", sans-serif; /* Único cambio de letra solicitado */
+    color: #C4C4C4;
+}
+
+body {
+    background-color: #1a1a1a;
+    background-image: linear-gradient(33deg, transparent 0%, transparent 8%,rgba(81,81,81, 0.02) 8%, rgba(81,81,81, 0.02) 59%,transparent 59%, transparent 100%),
+                      linear-gradient(90deg, rgb(24,24,24),rgb(24,24,24));
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background-color: #111111;
+    height: 8vh;
+    box-shadow: 0 5px 30px rgb(0, 0, 0);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    max-width: 1400px;
+}
+
+#logo {
+    max-height:  6vh; /* Esto obliga al logo a caber dentro del header de 8vh */
+    width: auto;     /* Mantiene la proporción para que no se vea estirado */
+    object-fit: contain;
+    transition: 0.3s;
+    display: block;
+}
+#header-nav {
+    display: flex;
+    gap: 30px;
+}
+
+/* Arreglo de los botones del menú para que no sean azules */
+#header-nav a, #servicios-active {
+    text-decoration: none;
+    font-size: 16px;
+    color: #C4C4C4 !important;
+    padding: 10px 20px;
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+}
+
+#servicios-active {
+    border-image: linear-gradient(to right, #A67C00, #e6b421, #A67C00) 1;
+    border-bottom: 2px solid;
+    background-color: #222222;
+}
+
+#header-nav a:hover {
+    background-color: #222222;
+    border-bottom: 2px solid #A67C00;
+}
+
+/* Contenedor Principal */
+#contenedor {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 7%;
+    gap: 80px;
+}
+
+#servicios-header {
+    text-align: center;
+    max-width: 800px;
+}
+
+.titulo-grande {
+    font-size: 70px;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
+}
+
+.letra-dorada {
+    background-image: linear-gradient(to right, #A67C00, #c99f22, #A67C00);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+}
+
+/* Navegación Rápida (Pills) */
+.nav-pills {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.pill {
+    text-decoration: none;
+    color: #C4C4C4;
+    border: 1px solid #A67C00;
+    padding: 8px 20px;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+.pill:hover { background: #A67C00; color: white; }
+
+/* Bloques de Servicio (Tu diseño original) */
+.service-block {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(63, 63, 63, 0.1);
+    border: 1px solid #3d3d3d;
+    width: 100%;
+    max-width: 1100px;
+    padding: 60px;
+    gap: 50px;
+    border-radius: 30px;
+    transition: 0.5s;
+    scroll-margin-top: 100px;
+}
+
+.block-reverse { flex-direction: row-reverse; }
+
+.service-block:hover {
+    transform: scale(1.02);
+    border-color: #A67C00;
+}
+
+.img-service {
+    width: 350px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.service-text h2 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.linea-dorada {
+    height: 2px;
+    width: 100px;
+    background: linear-gradient(to right, #A67C00, #e6b421);
+    margin-bottom: 25px;
+}
+
+/* Puntitos Decorativos */
+.puntitos {
+    width: 200px;
+    height: 200px;
+    background-image: radial-gradient(#646464 1.5px, transparent 1.5px);
+    background-size: 15px 15px;
+    position: absolute;
+    z-index: -1;
+    opacity: 0.3;
+}
+.puntitos-br { bottom: -20px; right: -20px; }
+.puntitos-bl { bottom: -20px; left: -20px; }
+
+/* Footer (Mismo diseño de los otros) */
+footer {
+    flex-shrink: 0;
+    background-color: #0d0d0d;
+    padding: 60px 7% 30px;
+    border-top: 2px solid #A67C00;
+}
+
+#footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+#copyright {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #222;
+    font-size: 13px;
+}
